@@ -53,6 +53,16 @@ private:
     void timer_callback()
     {
         get_joy();
+
+        if (joy_receive->is_timeout())
+        {
+            RCLCPP_WARN(
+                this->get_logger(),
+                "Joy Receiver Timeout!"
+            );
+            return;
+        }
+
         logger_joy();
     }
     std::shared_ptr<JoyReceiver> joy_receive;
