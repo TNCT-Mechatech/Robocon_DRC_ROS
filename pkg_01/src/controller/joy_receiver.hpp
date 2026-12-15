@@ -47,7 +47,9 @@ private:
     void joy_callback(
         const sensor_msgs::msg::Joy::SharedPtr msg
     )
-    { 
+    {
+        RCLCPP_INFO(this->get_logger(), "Joy received!");
+
         joy_data_ = *msg;
         last_time_ = this->now();
         received_ = true;

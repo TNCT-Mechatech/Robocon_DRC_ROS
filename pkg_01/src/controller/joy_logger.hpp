@@ -25,6 +25,7 @@ public:
     }
     void logger_joy()
     {
+
         // Axisの出力
         for (size_t i = 0; i < joy_data.axes.size(); i++)
         {
