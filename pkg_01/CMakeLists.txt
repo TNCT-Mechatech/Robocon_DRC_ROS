@@ -1,3 +1,4 @@
+
 cmake_minimum_required(VERSION 3.8)
 project(pkg_01)
 
@@ -11,6 +12,10 @@ find_package(sensor_msgs REQUIRED)
 
 add_executable(tester
     src/main.cpp
+)
+
+target_include_directories(tester PRIVATE
+    src
 )
 
 ament_target_dependencies(tester

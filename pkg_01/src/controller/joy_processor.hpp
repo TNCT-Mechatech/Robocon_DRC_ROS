@@ -30,9 +30,7 @@ public:
         const sensor_msgs::msg::Joy& input) const
     {
         if (input.axes.size() != max_limits.size())
-        {
             throw std::runtime_error("Axis size mismatch");
-        }
 
         sensor_msgs::msg::Joy output = input;
 
@@ -58,7 +56,7 @@ private:
     std::vector<double> min_limits;
 };
 
-
+// テスト用ノード（実践にしか使わず、静的モジュールに）
 class JoyProcessorNode : public rclcpp::Node
 {
 public:

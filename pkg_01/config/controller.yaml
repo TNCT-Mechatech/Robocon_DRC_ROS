@@ -1,5 +1,6 @@
-joy_processor:
+joy_controller:
   ros__parameters:
     axis:
       max_limits: [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8]
       min_limits: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+    timeout: 0.5
