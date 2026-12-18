@@ -11,22 +11,22 @@ find_package(sensor_msgs REQUIRED)
 
 add_executable(tester
     src/main.cpp
+    SerialBridge/src/source/CobsSerial.cpp
+    SerialBridge/src/source/Message.cpp
+    SerialBridge/src/source/SerialBridge.cpp
+    SerialBridge/src/source/LinuxHardwareSerial.cpp
+    SerialBridge/src/source/cobs.cpp
 )
 
-# ヘッダファイルのパス指定（SerialBridgeのヘッダがある場所も必要に応じて追加）
+# SerialBridge のヘッダは src/ に配置されている。
 target_include_directories(tester PRIVATE
     src
-    ${CMAKE_CURRENT_SOURCE_DIR}/SerialBridge/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/SerialBridge/src
 )
 
 ament_target_dependencies(tester
     rclcpp
     sensor_msgs
-)
-
-# add_executable の後に記述し、ターゲット名を tester にする
-target_link_libraries(tester
-    ${CMAKE_CURRENT_SOURCE_DIR}/SerialBridge/bin/libSerialBridge.a
 )
 
 install(TARGETS

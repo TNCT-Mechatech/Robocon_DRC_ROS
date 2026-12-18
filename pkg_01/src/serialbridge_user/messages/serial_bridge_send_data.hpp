@@ -6,22 +6,22 @@
 struct SendData01
 {
     double Data01;
-    double Data01;
-    double Data01;
+    double Data02;
+    double Data03;
 };
 
 struct SendData02
 {
     double Data01;
-    double Data01;
-    double Data01;
+    double Data02;
+    double Data03;
 };
 
 struct SendData03
 {
     double Data01;
-    double Data01;
-    double Data01;
+    double Data02;
+    double Data03;
 };
 
 using SendData01Message = sb::Message<SendData01>;

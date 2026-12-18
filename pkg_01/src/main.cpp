@@ -15,7 +15,7 @@ public:
         : Node("send_serial_bridge"),
           serial_(port)
     {
-        timer_ = this->creat_wall_timer(
+        timer_ = this->create_wall_timer(
             100ms,
             std::bind(&SendSerialBridge::send_data, this)
         );
