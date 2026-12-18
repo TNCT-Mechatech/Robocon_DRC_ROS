@@ -19,6 +19,11 @@ public:
         : node_(node)
     {
         timeout_sec_ = node_.declare_parameter("timeout_sec", 0.5);
+        RCLCPP_INFO(
+            node_.get_logger(),
+            "timeout_sec: %.2f",
+            timeout_sec_
+        );
 
         // Subscription
         joy_sub_ = node_.create_subscription<sensor_msgs::msg::Joy>(

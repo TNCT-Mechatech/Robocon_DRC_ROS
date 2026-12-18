@@ -3,4 +3,4 @@ joy_controller:
     axis:
       max_limits: [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8]
       min_limits: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
-    timeout_sec: 0.5
+    timeout_sec: 1.0
