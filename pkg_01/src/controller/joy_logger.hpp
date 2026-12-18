@@ -1,6 +1,7 @@
 #ifndef JOY_LOGGER_HPP_
 #define JOY_LOGGER_HPP_
 
+// 使わないヘッダ
 
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/joy.hpp>

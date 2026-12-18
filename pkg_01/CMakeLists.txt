@@ -1,4 +1,3 @@
-
 cmake_minimum_required(VERSION 3.8)
 project(pkg_01)
 
@@ -14,13 +13,20 @@ add_executable(tester
     src/main.cpp
 )
 
+# ヘッダファイルのパス指定（SerialBridgeのヘッダがある場所も必要に応じて追加）
 target_include_directories(tester PRIVATE
     src
+    ${CMAKE_CURRENT_SOURCE_DIR}/SerialBridge/include
 )
 
 ament_target_dependencies(tester
     rclcpp
     sensor_msgs
+)
+
+# add_executable の後に記述し、ターゲット名を tester にする
+target_link_libraries(tester
+    ${CMAKE_CURRENT_SOURCE_DIR}/SerialBridge/bin/libSerialBridge.a
 )
 
 install(TARGETS
