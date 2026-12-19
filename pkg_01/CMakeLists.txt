@@ -8,6 +8,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
 
 add_executable(tester
     src/main.cpp
@@ -16,6 +17,10 @@ add_executable(tester
     SerialBridge/src/source/SerialBridge.cpp
     SerialBridge/src/source/LinuxHardwareSerial.cpp
     SerialBridge/src/source/cobs.cpp
+)
+
+add_executable(topic_viewer
+    src/topic_viewer_main.cpp
 )
 
 # SerialBridge のヘッダは src/ に配置されている。
@@ -27,10 +32,18 @@ target_include_directories(tester PRIVATE
 ament_target_dependencies(tester
     rclcpp
     sensor_msgs
+    std_msgs
+)
+
+ament_target_dependencies(topic_viewer
+    rclcpp
+    sensor_msgs
+    std_msgs
 )
 
 install(TARGETS
     tester
+    topic_viewer
     DESTINATION lib/${PROJECT_NAME}
 )
 

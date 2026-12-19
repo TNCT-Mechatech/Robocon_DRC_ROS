@@ -5,11 +5,12 @@
 #include <sensor_msgs/msg/joy.hpp>
 #include <std_msgs/msg/float64_multi_array.hpp>
 
+#include <functional>
 #include <memory>
 
-#include "joy_to_velocity.hpp"
-#include "inverse_kinematics.hpp"
-#include "types.hpp"
+#include "omni/joy_to_velocity.hpp"
+#include "omni/inverse_kinematics.hpp"
+#include "omni/types.hpp"
 
 class OmniControllerNode : public rclcpp::Node
 {
@@ -27,7 +28,10 @@ public:
         // サブスクライバー（Joy入力を受信）
         joy_sub_ = this->create_subscription<sensor_msgs::msg::Joy>(
             "/inject/joy_processed", 10,
-            std::bind(&OmniControllerNode::joy_callback, this, std::placeholders::_1));
+            std::bind(
+                &OmniControllerNode::joy_callback, 
+                this, 
+                std::placeholders::_1));
     }
 
 private:

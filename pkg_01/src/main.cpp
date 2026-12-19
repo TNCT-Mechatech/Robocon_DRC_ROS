@@ -1,8 +1,9 @@
 #include <rclcpp/rclcpp.hpp>
+
 #include <memory>
-#include <chrono>
 
 #include "Node/joy_controller.hpp"
+#include "Node/omni_controller.hpp"
 
 // ここからSerialBridge送信用の仮コード
 // 多分動くが未テストであるため保留
@@ -50,8 +51,15 @@
 int main(int argc, char * argv[])
 {
     rclcpp::init(argc, argv);
-    auto controller = std::make_shared<JoyController>("inject");
-    rclcpp::spin(controller);
+
+    auto joy_controller = std::make_shared<JoyController>("inject");
+    auto omni_controller = std::make_shared<OmniControllerNode>();
+
+    rclcpp::executors::SingleThreadedExecutor executor;
+    executor.add_node(joy_controller);
+    executor.add_node(omni_controller);
+    executor.spin();
+
     rclcpp::shutdown();
     return 0;
 }
