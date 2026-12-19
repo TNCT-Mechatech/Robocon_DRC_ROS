@@ -41,7 +41,7 @@ public:
 
         target.x = joy.axes[0] * max_velocity_x_;
         target.y = joy.axes[1] * max_velocity_y_;
-        target.w = joy.axes[3] * max_velocity_w_;
+        target.w = joy.axes[2] * max_velocity_w_;
 
         return target;
     }
