@@ -22,8 +22,11 @@ public:
     {
         // Publisher
         publisher = this->create_publisher<sensor_msgs::msg::Joy>(
-            "/joy_processed", 10
+            "/" + prefix + "/joy_processed", 10
         );
+
+        // /inject/joy_processed 
+        //  ➤ injectの加工後コントローラ値
 
         // Timer
         timer = this->create_wall_timer(
