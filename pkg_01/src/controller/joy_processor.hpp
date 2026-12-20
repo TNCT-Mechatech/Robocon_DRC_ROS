@@ -51,6 +51,14 @@ public:
         return output;
     }
 
+    // 通信タイムアウト時に送るニュートラル入力を生成
+    sensor_msgs::msg::Joy zero() const
+    {
+        sensor_msgs::msg::Joy output;
+        output.axes.assign(max_limits.size(), 0.0f);
+        return output;
+    }
+
 private:
     std::vector<double> max_limits;
     std::vector<double> min_limits;

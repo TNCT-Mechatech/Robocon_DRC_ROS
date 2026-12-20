@@ -1,17 +1,17 @@
 omni_controller:
   ros__parameters:
 
-    # 機体全体の目標速度[m/s][rad/s]
+    # 機体全体の目標最大速度[m/s][rad/s]
     max_velocity:
-      x: 1.0
-      y: 1.0
-      w: 1.0
+      x: 10.0
+      y: 10.0
+      w: 10.0
 
     # 台形加速の最大加速度・最大減速度 [m/s^2]、旋回は [rad/s^2]
     max_acceleration:
-      x: 1.0
-      y: 1.0
-      w: 1.0
+      x: 2.0
+      y: 2.0
+      w: 2.0
     max_deceleration:
       x: 1.0
       y: 1.0

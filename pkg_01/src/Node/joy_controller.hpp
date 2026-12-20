@@ -40,10 +40,11 @@ private:
     {
         if (joy_receive.is_timeout())
         {
-            RCLCPP_WARN(
-                this->get_logger(),
-                "Joy Receiver Timeout!"
+            RCLCPP_WARN_THROTTLE(
+                this->get_logger(), *this->get_clock(), 5000,
+                "Joy Receiver Timeout! Publishing zero input."
             );
+            publisher->publish(processor.zero());
             return;
         }
 
