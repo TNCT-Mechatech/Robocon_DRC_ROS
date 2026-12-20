@@ -53,7 +53,7 @@ int main(int argc, char * argv[])
     rclcpp::init(argc, argv);
 
     auto joy_controller = std::make_shared<JoyController>("inject");
-    auto omni_controller = std::make_shared<OmniControllerNode>();
+    auto omni_controller = std::make_shared<OmniControllerNode>("inject");
 
     rclcpp::executors::SingleThreadedExecutor executor;
     executor.add_node(joy_controller);

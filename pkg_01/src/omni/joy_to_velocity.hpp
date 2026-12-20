@@ -9,8 +9,6 @@
 #include <sensor_msgs/msg/joy.hpp>
 #include "types.hpp"
 
-
-
 class JoyToVelocity
 {
 public:

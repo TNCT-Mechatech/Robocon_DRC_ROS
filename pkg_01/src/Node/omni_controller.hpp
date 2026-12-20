@@ -5,6 +5,7 @@
 #include <sensor_msgs/msg/joy.hpp>
 #include <std_msgs/msg/float64_multi_array.hpp>
 
+#include <string>
 #include <functional>
 #include <chrono>
 #include <memory>
@@ -16,7 +17,7 @@
 class OmniControllerNode : public rclcpp::Node
 {
 public:
-    OmniControllerNode()
+    OmniControllerNode(const std::string& prefix)
         : Node("omni_controller"),  // YAMLのトップ階層と一致させる
           joy_to_vel_(*this),
           ik_(*this)
@@ -24,11 +25,11 @@ public:
         // パブリッシャー（4輪の目標角速度 [rad/s]）
         wheel_vel_pub_ = 
             this->create_publisher<std_msgs::msg::Float64MultiArray>(
-                "target_wheel_velocities", 10);
+                "/target_wheel_velocities", 10);
 
         // サブスクライバー（Joy入力を受信）
         joy_sub_ = this->create_subscription<sensor_msgs::msg::Joy>(
-            "/inject/joy_processed", 10,
+            "/" + prefix + "/joy_processed", 10,
             std::bind(
                 &OmniControllerNode::joy_callback, 
                 this, 
