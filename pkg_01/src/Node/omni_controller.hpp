@@ -39,10 +39,10 @@ private:
     void joy_callback(const sensor_msgs::msg::Joy::SharedPtr msg)
     {
         // Joy入力から機体の目標速度を更新
-        target_velocity_ = joy_to_vel_.convert(*msg);
+        target_velocity = joy_to_vel_.convert(*msg);
 
         // 機体速度を逆運動学でホイール角速度へ変換
-        const omni_wheel_velocity wheel_vel = ik_.calculate(limited_target);
+        const omni_wheel_velocity wheel_vel = ik_.calculate(target_velocity);
         std_msgs::msg::Float64MultiArray out_msg;
         out_msg.data = {
             wheel_vel.wheel_1,
