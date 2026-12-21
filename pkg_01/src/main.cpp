@@ -4,6 +4,7 @@
 
 #include "Node/joy_controller.hpp"
 #include "Node/omni_controller.hpp"
+#include "Node/omni_checker.hpp"
 
 // ここからSerialBridge送信用の仮コード
 // 多分動くが未テストであるため保留
@@ -54,10 +55,12 @@ int main(int argc, char * argv[])
 
     auto joy_controller = std::make_shared<JoyController>("inject");
     auto omni_controller = std::make_shared<OmniControllerNode>("inject");
+    auto omni_checker = std::make_shared<OmniChecker>();
 
     rclcpp::executors::SingleThreadedExecutor executor;
     executor.add_node(joy_controller);
     executor.add_node(omni_controller);
+    executor.add_node(omni_checker);
     executor.spin();
 
     rclcpp::shutdown();
