@@ -9,8 +9,8 @@
 
     # ホイール情報
     omni_4wheel:
-      wheel_radius: 0.050          # 車輪半径 r [m]
-      distance_from_center: 2.82  # 中心から車輪までの距離 L [m]
+      wheel_radius: 0.025          # 車輪半径 r [m]
+      distance_from_center: 0.282  # 中心から車輪までの距離 L [m]
       wheel_angles_theta_deg: [135.0, 225.0, 315.0, 45.0]  # 各車輪位置の角度 [deg]
       wheel_angles_beta_deg: [45.0, 135.0, 225.0, 315.0]   # 各車輪の駆動方向角度 [deg]
       wheel_directions: [1, 1, 1, 1]  # 回転符号 [無次元]（+1 または -1）
