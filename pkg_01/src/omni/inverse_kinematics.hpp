@@ -20,7 +20,11 @@ public:
         node.declare_parameter("omni_4wheel.wheel_radius", 0.050);
         node.declare_parameter("omni_4wheel.distance_from_center", 0.250);
         node.declare_parameter(
-            "omni_4wheel.wheel_angles_deg",
+            "omni_4wheel.wheel_angles_theta_deg",
+            std::vector<double>{135.0, 225.0, 315.0, 45.0}
+        )
+        node.declare_parameter(
+            "omni_4wheel.wheel_angles_beta_deg",
             std::vector<double>{45.0, 135.0, 225.0, 315.0}
         );
         node.declare_parameter(
@@ -32,8 +36,10 @@ public:
             node.get_parameter("omni_4wheel.wheel_radius").as_double();
         distance_from_center_ =
             node.get_parameter("omni_4wheel.distance_from_center").as_double();
-        const auto wheel_angles =
-            node.get_parameter("omni_4wheel.wheel_angles_deg").as_double_array();
+        const auto wheel_theta_angles = 
+            node.get_parameter("omni_4wheel.wheel_angles_theta_deg").as_double_array();
+        const auto wheel_beta_angles =
+            node.get_parameter("omni_4wheel.wheel_angles_beta_deg").as_double_array();
         const auto wheel_directions =
             node.get_parameter("omni_4wheel.wheel_directions").as_integer_array();
 
@@ -42,7 +48,8 @@ public:
 
         for (std::size_t i = 0; i < 4; ++i)
         {
-            wheel_angles_[i] = wheel_angles[i] * DEG_TO_RAD;
+            wheel_theta_angles_[i] = wheel_theta_angles[i] * DEG_TO_RAD;
+            wheel_beta_angles_[i] = wheel_beta_angles[i] * DEG_TO_RAD;
             wheel_directions_[i] = static_cast<int>(wheel_directions[i]);
         }
     }
@@ -63,18 +70,20 @@ private:
         const target_velocity& target
     ) const
     {
-        const double angle = wheel_angles_[index];
+        const double theta_angle = wheel_theta_angles_[index];
+        const double beta_angle = wheel_beta_angles_[index];
         const double tangential_velocity =
-            -std::sin(angle) * target.x
-            + std::cos(angle) * target.y
-            + distance_from_center_ * target.w;
+            std::cos(theta_angle) * target.x
+            + std::sin(theta_angle) * target.y
+            + distance_from_center_ * std::sin(theta_angle - beta_angle) * target.w;
 
-        return wheel_directions_[index] * tangential_velocity / wheel_radius_;
+        return -1 * wheel_directions_[index] * tangential_velocity / wheel_radius_;
     }
 
     double wheel_radius_;
     double distance_from_center_;
-    std::array<double, 4> wheel_angles_{};
+    std::array<double, 4> wheel_theta_angles_{};
+    std::array<double, 4> wheel_beta_angles_{};
     std::array<int, 4> wheel_directions_{};
 };
 

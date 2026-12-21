@@ -11,5 +11,6 @@ omni_controller:
     omni_4wheel:
       wheel_radius: 0.050          # 車輪半径 r [m]
       distance_from_center: 0.250  # 中心から車輪までの距離 L [m]
-      wheel_angles_deg: [45.0, 135.0, 225.0, 315.0] # 各輪の角度 [deg] (左前, 左後, 右後, 右前)
+      wheel_angles_theta_deg: [135.0, 225.0, 315.0, 45.0]
+      wheel_angles_beta_deg: [45.0, 135.0, 225.0, 315.0] # 各輪の角度 [deg] (左前, 左後, 右後, 右前)
       wheel_directions: [1, 1, 1, 1]                # 回転方向 (1 または -1) (調整用)
