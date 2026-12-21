@@ -22,7 +22,7 @@ public:
         node.declare_parameter(
             "omni_4wheel.wheel_angles_theta_deg",
             std::vector<double>{135.0, 225.0, 315.0, 45.0}
-        )
+        );
         node.declare_parameter(
             "omni_4wheel.wheel_angles_beta_deg",
             std::vector<double>{45.0, 135.0, 225.0, 315.0}
