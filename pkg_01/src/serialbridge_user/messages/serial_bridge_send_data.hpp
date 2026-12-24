@@ -5,9 +5,10 @@
 
 struct SendData01
 {
-    double Data01;
-    double Data02;
-    double Data03;
+    double wheel_0;
+    double wheel_1;
+    double wheel_3;
+    double wheel_4;
 };
 
 struct SendData02

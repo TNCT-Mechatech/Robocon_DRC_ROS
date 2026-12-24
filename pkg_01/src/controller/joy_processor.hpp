@@ -51,6 +51,7 @@ public:
         return output;
     }
 
+
     // 通信タイムアウト時に送るニュートラル入力を生成
     sensor_msgs::msg::Joy zero() const
     {
@@ -62,6 +63,8 @@ public:
 private:
     std::vector<double> max_limits;
     std::vector<double> min_limits;
+
+    
 };
 
 // テスト用ノード（実践にしか使わず、静的モジュールに）
