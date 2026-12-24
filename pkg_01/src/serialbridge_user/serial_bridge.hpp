@@ -19,7 +19,7 @@ private:
 
 public:
     explicit SerialBridgeUser(const char* port)
-        : dev_(port, B9600),
+        : dev_(port, B230400),
           serial_(&dev_)
     {
         // メッセージをフレーム登録する
@@ -29,9 +29,21 @@ public:
     }
 
     // データ送信
-    void send_01() {serial_.write(0);}
-    void send_02() {serial_.write(1);}
-    void send_03() {serial_.write(2);}
+    void send_01(const SendData01& data)
+    {
+        message_01_.data = data;
+        serial_.write(0);
+    }
+    void send_02(const SendData01& data) 
+    {
+        message_02_.data = data;
+        serial_.write(1);
+    }
+    void send_03(const SendData01& data) 
+    {
+        message_03_.data = data;
+        serial_.write(1);
+    }
 };
 
 #endif

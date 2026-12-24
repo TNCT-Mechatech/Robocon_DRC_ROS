@@ -32,7 +32,13 @@ public:
 private:
     void send_data()
     {
-        serial_.send_01();
+        SendData01 data{
+            1.0,
+            2.0,
+            3.0,
+            4.0
+        };
+        serial_.send_01(data);
         RCLCPP_INFO(
             this->get_logger(),
             "SerialBridge: Messages sent"
