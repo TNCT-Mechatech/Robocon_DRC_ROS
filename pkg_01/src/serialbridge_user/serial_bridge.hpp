@@ -34,15 +34,15 @@ public:
         message_01_.data = data;
         serial_.write(0);
     }
-    void send_02(const SendData01& data) 
+    void send_02(const SendData02& data)
     {
         message_02_.data = data;
         serial_.write(1);
     }
-    void send_03(const SendData01& data) 
+    void send_03(const SendData03& data)
     {
         message_03_.data = data;
-        serial_.write(1);
+        serial_.write(2);
     }
 };
 
